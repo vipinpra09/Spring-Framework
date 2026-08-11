@@ -4,6 +4,8 @@ import org.example.springcruddemo.entity.Student;
 import org.example.springcruddemo.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class StudentService {
 private StudentRepository studentRepository;
@@ -14,6 +16,14 @@ public StudentService(StudentRepository studentRepository) {
 public Student createStudent(Student studentReq) {
     Student StudentRes = studentRepository.save(studentReq);
     return StudentRes;
+}
+
+public Student getStudent(int id){
+    Optional<Student> studentRes = studentRepository.findById(id);
+    if(studentRes.isPresent()){
+        return studentRes.get();
+    }
+    return null;
 }
 
 }
