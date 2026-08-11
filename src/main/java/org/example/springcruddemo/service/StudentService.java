@@ -33,5 +33,16 @@ public boolean deleteStudent(int id){
     studentRepository.deleteById(id);
     return true;
 }
+public Student updateStudent(Student studentReq){
+    Optional<Student> studentRes = studentRepository.findById(studentReq.getId());
+    if(studentRes.isEmpty()){
+        return null;
+
+    }
+    Student toSave = studentRes.get();
+    toSave.setName(studentReq.getName());
+    toSave.setAge(studentReq.getAge());
+    return studentRepository.save(toSave);
+}
 
 }

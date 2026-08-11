@@ -38,5 +38,13 @@ public class StudentController {
         }
         return ResponseEntity.ok("Id Deleted Successfully");
    }
+   @PutMapping("/update")
+    public ResponseEntity<Student> updateStudent(@RequestBody Student studentReq, @RequestParam int id){
+        Student studentRes = studentService.updateStudent(studentReq);
+        if(studentRes == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(studentRes);
+   }
 
 }
