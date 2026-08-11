@@ -30,4 +30,13 @@ public class StudentController {
        return ResponseEntity.ok(studentResp);
    }
 
+   @DeleteMapping("/delete")
+    public ResponseEntity<String> deleteStudent(@RequestParam int id){
+        boolean isDeleted = studentService.deleteStudent(id);
+        if(!isDeleted) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("Id Deleted Successfully");
+   }
+
 }

@@ -25,5 +25,13 @@ public Student getStudent(int id){
     }
     return null;
 }
+public boolean deleteStudent(int id){
+    boolean isStudent = studentRepository.existsById(id);
+    if(!isStudent){
+        return false;
+    }
+    studentRepository.deleteById(id);
+    return true;
+}
 
 }
