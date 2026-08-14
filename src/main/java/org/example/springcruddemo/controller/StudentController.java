@@ -1,5 +1,7 @@
 package org.example.springcruddemo.controller;
 
+import jakarta.validation.Valid;
+import org.example.springcruddemo.dto.StuReqDto;
 import org.example.springcruddemo.entity.Student;
 import org.example.springcruddemo.service.StudentService;
 import org.springframework.http.HttpStatus;
@@ -14,9 +16,11 @@ public class StudentController {
     public StudentController(StudentService studentService){
         this.studentService = studentService;
     }
+
+    // With DTO and Validation
    @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
-        Student createdStudent = studentService.createStudent(student);
+    public ResponseEntity<Student> createStudent(@RequestBody @Valid StuReqDto stuReqDto){
+        Student createdStudent = studentService.createStudent(stuReqDto);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(createdStudent);
    }

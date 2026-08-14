@@ -1,5 +1,6 @@
 package org.example.springcruddemo.service;
 
+import org.example.springcruddemo.dto.StuReqDto;
 import org.example.springcruddemo.entity.Student;
 import org.example.springcruddemo.repository.StudentRepository;
 import org.springframework.stereotype.Service;
@@ -12,10 +13,12 @@ private StudentRepository studentRepository;
 public StudentService(StudentRepository studentRepository) {
     this.studentRepository = studentRepository;
 }
-
-public Student createStudent(Student studentReq) {
-    Student StudentRes = studentRepository.save(studentReq);
-    return StudentRes;
+  // with Data Transfer Object
+public Student createStudent(StuReqDto studentReq) {
+    Student studentRes = new   Student();
+    studentRes.setName(studentReq.getName());
+    studentRes.setAge(studentReq.getAge());
+    return studentRepository.save(studentRes);
 }
 
 public Student getStudent(int id){
